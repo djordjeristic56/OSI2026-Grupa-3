@@ -1,1 +1,45 @@
 # Grupa3
+
+Informacioni sistem za auto školu. Sastoji se od dva konzolna programa koji rade nad istim fajlovima iz foldera `podaci`:
+
+- **Program za zaposlene** (administrator, referent, instruktor i instruktor prve pomoći)
+- **Program za kandidate**
+
+## Struktura repozitorija
+
+| Folder | Sadržaj |
+|---|---|
+| `zajednicko` | kod koji koriste oba programa |
+| `zaposleni` | Program za zaposlene |
+| `kandidati` | Program za kandidate |
+| `testovi` | testovi |
+| `uputstva` | korisnička uputstva |
+| `podaci` | fajlovi sa podacima (Git ne prati sadržaj) |
+| `dokumenti` | projektna dokumentacija |
+
+## Kompajliranje
+
+Potreban je `g++` sa podrškom za C++17. Komande se pokreću iz glavnog foldera repozitorija.
+
+Program za zaposlene:
+
+```
+g++ -std=c++17 -Wall -Wextra zaposleni/main.cpp -o program_zaposleni.exe
+```
+
+Program za kandidate:
+
+```
+g++ -std=c++17 -Wall -Wextra kandidati/main.cpp -o program_kandidati.exe
+```
+
+Kod se mora kompajlirati bez upozorenja.
+
+## Pokretanje
+
+Programi se takođe pokreću iz glavnog foldera:
+
+```
+.\program_zaposleni.exe
+.\program_kandidati.exe
+```
