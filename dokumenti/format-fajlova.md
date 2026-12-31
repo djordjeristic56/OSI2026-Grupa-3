@@ -1,6 +1,6 @@
 # Format fajlova s podacima
 
-Ovdje piše kako izgleda svaki fajl u folderu `podaci`, da oba programa čitaju i pišu isto. Polja su izvedena iz specifikacije, verzija 2.1.
+Ovdje piše kako izgleda svaki fajl u folderu `podaci`, da oba programa čitaju i pišu isto. Klase, fajlovi i enumi su sa strane 4 „Zadatka grupe“ (verzija 3), a pravila iz specifikacije, verzija 2.1.
 
 **Status: prijedlog.** Kod za fajlove se piše tek kad grupa potvrdi ovaj opis. Šta još treba provjeriti piše [na kraju](#šta-treba-potvrditi).
 
@@ -24,7 +24,7 @@ Ovdje piše kako izgleda svaki fajl u folderu `podaci`, da oba programa čitaju 
 | Vrijeme | `HH:MM` | `08:00` |
 | Iznos | cijeli broj feninga | `120000` je 1.200,00 KM |
 | Da/ne | `1` je da, `0` je ne | `1` |
-| Enum | naziv vrijednosti, velikim slovima bez kvačica | `NA_CEKANJU` |
+| Enum | naziv vrijednosti, tačno kao u tabeli enuma | `NaCekanju` |
 | JMBG, telefon | tekst, jer mogu početi nulom | `0101008000000` |
 
 Kolona koja se završava na `Id` je oznaka zapisa iz drugog fajla. Kandidati i zaposleni imaju odvojene oznake, pa kandidat 1 i zaposleni 1 nisu ista osoba.
@@ -41,14 +41,16 @@ Lozinka se čuva šifrovana (Cezarova šifra, pomak 3, znakovi od 32 do 126). Š
 
 | Enum | Vrijednosti |
 |---|---|
-| Uloga | `ADMINISTRATOR`, `REFERENT`, `INSTRUKTOR`, `INSTRUKTOR_PRVE_POMOCI` |
-| Kategorija | `A`, `B`, `C`, `D` |
-| Status kandidata | `NA_OBUCI`, `POLOZEN_TEORIJSKI`, `CEKA_DODATNE_CASOVE`, `DODATNA_OBUKA`, `ZAVRSENA_OBUKA` |
-| Vrsta zaduženja | `OBUKA`, `DODATNI_CAS`, `TAKSA` |
-| Vrsta termina | `TEORIJA`, `PRVA_POMOC` |
-| Status časa | `NA_CEKANJU`, `POTVRDJEN`, `ODBIJEN`, `ISTEKAO`, `POVUCEN`, `OTKAZAN`, `ODRZAN`, `NIJE_ODRZAN` |
-| Vrsta ispita | `TEORIJSKI`, `PRAKTICNI` |
-| Rezultat ispita | `POLOZIO`, `NIJE_POLOZIO` |
+| `Uloga` | `Administrator`, `Referent`, `Instruktor`, `InstruktorPrvePomoci`, `Kandidat` |
+| `Kategorija` | `A`, `B`, `C`, `D` |
+| `StatusCasa` | `NaCekanju`, `Potvrdjen`, `Odbijen`, `Povucen`, `Istekao`, `Otkazan`, `Odrzan`, `NijeOdrzan` |
+| `StatusKandidata` | `NaObuci`, `PolozenTeorijski`, `CekaDodatneCasove`, `DodatnaObuka`, `ZavrsenaObuka` |
+| `StatusZaduzenja` | `Neplaceno`, `DjelimicnoPlaceno`, `Placeno` |
+| `VrstaZaduzenja` | `Obuka`, `DodatniCas`, `TaksaPonovniIzlazak` |
+| `VrstaIspita` | `Teorijski`, `Prakticni` |
+
+- `StatusZaduzenja` se ne upisuje u fajl, nego se računa iz preostalog iznosa.
+- Uloga `Kandidat` se ne upisuje u `nalozi.csv`, jer su kandidati u `kandidati.csv`.
 
 ## Fajlovi
 
@@ -61,11 +63,12 @@ Lozinka se čuva šifrovana (Cezarova šifra, pomak 3, znakovi od 32 do 126). Š
 | [`pitanja.csv`](#pitanjacsv) | pitanje za probni test |
 | [`testovi.csv`](#testovicsv) | urađen probni test |
 | [`grupe.csv`](#grupecsv) | grupa kandidata |
-| [`termini.csv`](#terminicsv) | termin teorije ili prve pomoći |
-| [`prisustva.csv`](#prisustvacsv) | prisustvo jednog kandidata na terminu |
-| [`casovi.csv`](#casovicsv) | čas vožnje ili zahtjev za čas |
+| [`termini_nastave.csv`](#termini_nastavecsv) | termin teorije ili prve pomoći |
+| [`prisustvo.csv`](#prisustvocsv) | prisustvo jednog kandidata na terminu |
+| [`casovi_voznje.csv`](#casovi_voznjecsv) | čas vožnje ili zahtjev za čas |
 | [`zaduzenja.csv`](#zaduzenjacsv) | zaduženje ili rata |
 | [`uplate.csv`](#uplatecsv) | uplata |
+| [`raspodjela_uplata.csv`](#raspodjela_uplatacsv) | dio uplate za jedno zaduženje |
 | [`ispiti.csv`](#ispiticsv) | prijava na ispit i rezultat |
 | [`konfiguracija.txt`](#konfiguracijatxt) | parametar sistema |
 
@@ -75,17 +78,17 @@ Svi podaci u primjerima su izmišljeni. U svakom primjeru prvi red je zaglavlje.
 
 ```
 id;uloga;ime;prezime;korisnickoIme;kategorije;voziloId;aktivan;pocetnaLozinka;lozinka
-2;INSTRUKTOR;Petar;Petrović;petar.petrovic;B,C;1;1;0;yr}qmd45
+2;Instruktor;Petar;Petrović;petar.petrovic;B,C;1;1;0;yr}qmd45
 ```
 
 | Kolona | Opis |
 |---|---|
 | `id` | oznaka zaposlenog |
-| `uloga` | enum Uloga |
+| `uloga` | enum `Uloga`, osim vrijednosti `Kandidat` |
 | `ime`, `prezime` | tekst |
 | `korisnickoIme` | jedinstveno u `nalozi.csv` i `kandidati.csv` zajedno |
-| `kategorije` | jedna ili više kategorija; prazno ako nije `INSTRUKTOR` |
-| `voziloId` | zaduženo vozilo; prazno ako nije `INSTRUKTOR` |
+| `kategorije` | jedna ili više kategorija; prazno ako nije `Instruktor` |
+| `voziloId` | zaduženo vozilo; prazno ako nije `Instruktor` |
 | `aktivan` | `0` ako je nalog deaktiviran |
 | `pocetnaLozinka` | `1` dok korisnik ne promijeni početnu lozinku |
 | `lozinka` | šifrovana lozinka |
@@ -93,14 +96,14 @@ id;uloga;ime;prezime;korisnickoIme;kategorije;voziloId;aktivan;pocetnaLozinka;lo
 Kad fajl ne postoji, uz zaglavlje se upisuje početni administrator (`admin`, `admin123`):
 
 ```
-1;ADMINISTRATOR;Admin;Admin;admin;;;1;1;dgplq456
+1;Administrator;Admin;Admin;admin;;;1;1;dgplq456
 ```
 
 ### kandidati.csv
 
 ```
 id;ime;prezime;jmbg;datumRodjenja;telefon;adresa;kategorija;instruktorId;datumUpisa;status;preostaliDodatniCasovi;datumSpreman;spremanInstruktorId;korisnickoIme;aktivan;pocetnaLozinka;lozinka
-1;Marko;Marković;0101008000000;01.01.2008.;065000000;Izmišljena 1, Banja Luka;B;2;11.01.2027.;NA_OBUCI;0;;;marko.markovic;1;1;nW7pz<sd
+1;Marko;Marković;0101008000000;01.01.2008.;065000000;Izmišljena 1, Banja Luka;B;2;11.01.2027.;NaObuci;0;;;marko.markovic;1;1;nW7pz<sd
 ```
 
 | Kolona | Opis |
@@ -109,9 +112,9 @@ id;ime;prezime;jmbg;datumRodjenja;telefon;adresa;kategorija;instruktorId;datumUp
 | `ime`, `prezime`, `telefon`, `adresa` | tekst |
 | `jmbg` | 13 cifara |
 | `datumRodjenja`, `datumUpisa` | datum |
-| `kategorija` | enum Kategorija |
+| `kategorija` | enum `Kategorija` |
 | `instruktorId` | instruktor iz `nalozi.csv` |
-| `status` | enum Status kandidata |
+| `status` | enum `StatusKandidata` |
 | `preostaliDodatniCasovi` | dodatni časovi iz UC-17 koje još mora odvesti, inače `0` |
 | `datumSpreman` | kad je označen kao spreman za ispit; može biti prazno |
 | `spremanInstruktorId` | ko ga je označio; prazno kad i `datumSpreman` |
@@ -129,7 +132,7 @@ id;marka;model;registracija;kategorija;istekRegistracije
 | `id` | oznaka vozila |
 | `marka`, `model` | tekst |
 | `registracija` | registarska oznaka, jedinstvena |
-| `kategorija` | enum Kategorija |
+| `kategorija` | enum `Kategorija` |
 | `istekRegistracije` | datum |
 
 Vozilo je na servisu ako u `servisi.csv` ima red s praznim `datumZavrsetka`.
@@ -171,15 +174,15 @@ Odgovori su u posebnim kolonama jer njihov tekst može sadržati zarez.
 ### testovi.csv
 
 ```
-id;kandidatId;datum;osvojeniBodovi;maksimalniBodovi;polozen;pogresnaPitanja;pogresniOdgovori
-1;1;20.01.2027.;52;60;0;4,17,23;2,1,3
+id;kandidatId;datum;vrijeme;osvojeniBodovi;maksimalniBodovi;polozen;pogresnaPitanja;pogresniOdgovori
+1;1;20.01.2027.;18:30;52;60;0;4,17,23;2,1,3
 ```
 
 | Kolona | Opis |
 |---|---|
 | `id` | oznaka testa; veća oznaka znači noviji test |
 | `kandidatId` | kandidat |
-| `datum` | datum |
+| `datum`, `vrijeme` | datum i vrijeme testa |
 | `osvojeniBodovi`, `maksimalniBodovi` | cijeli brojevi; iz njih se računa procenat |
 | `polozen` | da/ne, po pragu koji je važio na dan testa |
 | `pogresnaPitanja` | oznake pogrešno odgovorenih pitanja; može biti prazno |
@@ -190,35 +193,36 @@ U primjeru je na pitanje 4 odgovoreno 2, na 17 odgovoreno 1, a na 23 odgovoreno 
 ### grupe.csv
 
 ```
-id;kategorija;kandidati
-1;B;1,2,5
+id;naziv;kategorija;kandidati
+1;Jutarnja grupa;B;1,2,5
 ```
 
 | Kolona | Opis |
 |---|---|
 | `id` | oznaka grupe |
-| `kategorija` | enum Kategorija |
+| `naziv` | tekst |
+| `kategorija` | enum `Kategorija` |
 | `kandidati` | oznake kandidata, najmanje jedna |
 
-### termini.csv
+### termini_nastave.csv
 
 ```
 id;vrsta;grupaId;datum;vrijemePocetka;brojCasova;instruktorId
-1;PRVA_POMOC;1;16.01.2027.;10:00;3;4
+1;PrvaPomoc;1;16.01.2027.;10:00;3;4
 ```
 
 | Kolona | Opis |
 |---|---|
 | `id` | oznaka termina |
-| `vrsta` | enum Vrsta termina |
+| `vrsta` | `Teorija` ili `PrvaPomoc`; nije enum, nego samo kaže da li se pravi `TerminTeorije` ili `TerminPrvePomoci` |
 | `grupaId` | grupa |
 | `datum`, `vrijemePocetka` | datum i vrijeme |
 | `brojCasova` | jedan čas traje 60 minuta |
-| `instruktorId` | instruktor prve pomoći iz `nalozi.csv`; prazno za `TEORIJA` |
+| `instruktorId` | instruktor prve pomoći iz `nalozi.csv`; prazno za `Teorija` |
 
 Otkazan termin se briše iz fajla. Termin koji je održan se ne briše.
 
-### prisustva.csv
+### prisustvo.csv
 
 ```
 id;terminId;kandidatId;prisutan
@@ -234,11 +238,11 @@ id;terminId;kandidatId;prisutan
 
 Za isti termin i kandidata postoji najviše jedan red. Ispravka mijenja taj red.
 
-### casovi.csv
+### casovi_voznje.csv
 
 ```
 id;kandidatId;instruktorId;voziloId;datum;vrijemePocetka;status;razlog;biljeska
-1;1;2;1;18.01.2027.;10:00;ODRZAN;;Dobro parkira, treba vježbati kružni tok.
+1;1;2;1;18.01.2027.;10:00;Odrzan;;Dobro parkira, treba vježbati kružni tok.
 ```
 
 | Kolona | Opis |
@@ -247,35 +251,36 @@ id;kandidatId;instruktorId;voziloId;datum;vrijemePocetka;status;razlog;biljeska
 | `kandidatId`, `voziloId` | kandidat i vozilo |
 | `instruktorId` | instruktor iz `nalozi.csv` |
 | `datum`, `vrijemePocetka` | datum i pun sat; čas traje 60 minuta |
-| `status` | enum Status časa |
+| `status` | enum `StatusCasa` |
 | `razlog` | razlog odbijanja, otkazivanja ili neodržavanja; može biti prazno |
-| `biljeska` | do 300 znakova; prazno ako status nije `ODRZAN` |
+| `biljeska` | do 300 znakova; prazno ako status nije `Odrzan` |
 
 Kad čas otkaže instruktor, `razlog` je obavezan. Kad ga otkaže kandidat, `razlog` je prazan.
 
 ### zaduzenja.csv
 
 ```
-id;kandidatId;vrsta;iznos;preostalo;datumDospijeca
-2;1;OBUKA;20000;15000;10.02.2027.
+id;kandidatId;vrsta;iznos;preostalo;datumUpisa;datumDospijeca
+2;1;Obuka;20000;15000;11.01.2027.;10.02.2027.
 ```
 
 | Kolona | Opis |
 |---|---|
 | `id` | oznaka zaduženja |
 | `kandidatId` | kandidat |
-| `vrsta` | enum Vrsta zaduženja |
+| `vrsta` | enum `VrstaZaduzenja` |
 | `iznos` | cijeli iznos u feninzima |
 | `preostalo` | neplaćeni dio u feninzima, od 0 do `iznos` |
-| `datumDospijeca` | datum |
+| `datumUpisa` | datum kad je zaduženje upisano |
+| `datumDospijeca` | datum do kojeg treba platiti |
 
-Svaka rata je poseban red. Status se ne čuva, nego se računa: plaćeno (`preostalo` je 0), neplaćeno (`preostalo` je jednako `iznos`), inače djelimično plaćeno.
+Svaka rata je poseban red. `StatusZaduzenja` se računa: `Placeno` ako je `preostalo` 0, `Neplaceno` ako je `preostalo` jednako `iznos`, inače `DjelimicnoPlaceno`.
 
 ### uplate.csv
 
 ```
-id;kandidatId;datum;iznos;zaduzenja;iznosi
-1;1;11.01.2027.;25000;1,2;20000,5000
+id;kandidatId;datum;iznos
+1;1;11.01.2027.;25000
 ```
 
 | Kolona | Opis |
@@ -284,16 +289,31 @@ id;kandidatId;datum;iznos;zaduzenja;iznosi
 | `kandidatId` | kandidat |
 | `datum` | datum |
 | `iznos` | ukupan iznos u feninzima |
-| `zaduzenja` | oznake zaduženja na koja je uplata raspoređena |
-| `iznosi` | dio za svako zaduženje, istim redoslijedom; zbir je jednak `iznos` |
 
-U primjeru je 250,00 KM raspoređeno na zaduženje 1 (200,00 KM) i zaduženje 2 (50,00 KM). Raspodjela je potrebna za izvještaj o prihodima po vrsti zaduženja (UC-13).
+Na koja je zaduženja uplata raspoređena piše u `raspodjela_uplata.csv`.
+
+### raspodjela_uplata.csv
+
+```
+id;uplataId;zaduzenjeId;iznos
+1;1;1;20000
+2;1;2;5000
+```
+
+| Kolona | Opis |
+|---|---|
+| `id` | oznaka raspodjele |
+| `uplataId` | uplata |
+| `zaduzenjeId` | zaduženje na koje ide ovaj dio uplate |
+| `iznos` | dio uplate u feninzima |
+
+Zbir raspodjele jedne uplate jednak je njenom iznosu. U primjeru je uplata 1 od 250,00 KM raspoređena na zaduženje 1 (200,00 KM) i zaduženje 2 (50,00 KM). Raspodjela je potrebna za izvještaj o prihodima po vrsti zaduženja (UC-13).
 
 ### ispiti.csv
 
 ```
-id;kandidatId;instruktorId;vrsta;datum;brojIzlaska;rezultat
-1;1;2;TEORIJSKI;22.03.2027.;1;POLOZIO
+id;kandidatId;instruktorId;vrsta;datum;brojIzlaska;polozen
+1;1;2;Teorijski;22.03.2027.;1;1
 ```
 
 | Kolona | Opis |
@@ -301,10 +321,10 @@ id;kandidatId;instruktorId;vrsta;datum;brojIzlaska;rezultat
 | `id` | oznaka prijave |
 | `kandidatId` | kandidat |
 | `instruktorId` | instruktor kandidata u trenutku prijave, za izvještaj o prolaznosti |
-| `vrsta` | enum Vrsta ispita |
+| `vrsta` | enum `VrstaIspita` |
 | `datum` | datum ispita |
 | `brojIzlaska` | redni broj izlaska na tu vrstu ispita, od 1 |
-| `rezultat` | enum Rezultat ispita; prazno dok rezultat nije unesen |
+| `polozen` | `1` ako je položio, `0` ako nije; prazno dok rezultat nije unesen |
 
 Otkazana prijava se briše iz fajla. Prijava s rezultatom se ne briše.
 
@@ -335,11 +355,18 @@ Cijene i taksa su u feninzima, a prag je cijeli broj procenata.
 ## Šta se ne čuva, nego računa
 
 - **Časovi teorije i prve pomoći:** zbir `brojCasova` za termine te vrste na kojima je kandidat bio prisutan.
-- **Odvoženi časovi:** broj časova kandidata sa statusom `ODRZAN`.
+- **Odvoženi časovi:** broj časova kandidata sa statusom `Odrzan`.
 - **Dug:** zbir `preostalo` za zaduženja kandidata. Za dospjeli dug računaju se samo ona kojima je `datumDospijeca` danas ili ranije.
 
 ## Šta treba potvrditi
 
-- [ ] Nazivi fajlova, polja i enuma se slažu sa stranom 4 „Zadatka grupe“. Tamo je 7 enuma, a ovdje 8.
+Razlike od strane 4 „Zadatka grupe“:
+
+- [ ] Da li je vozilo na servisu ne čuva se u `vozila.csv`, nego se vidi iz `servisi.csv`.
+- [ ] Procenat probnog testa se ne čuva, nego se računa iz bodova.
+- [ ] Broj potvrde nije posebno polje, nego je to `id` uplate.
+
+Ostalo:
+
 - [ ] Polja su usklađena s klasama modela (#46).
 - [ ] Grupa je potvrdila opis.
