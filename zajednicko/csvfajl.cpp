@@ -1,4 +1,5 @@
 #include "csvfajl.h"
+#include <filesystem>
 #include <fstream>
 #include <stdexcept>
 
@@ -62,4 +63,47 @@ std::vector<std::vector<std::string>> CsvFajl::procitaj(const std::string &putan
     svi.erase(svi.begin()); // zaglavlje nije zapis
 
     return svi;
+}
+
+std::string CsvFajl::spoji(const std::vector<std::string> &polja)
+{
+    std::string red;
+    for (std::size_t i = 0; i < polja.size(); i++)
+    {
+        if (i > 0)
+        {
+            red += ';';
+        }
+        red += polja[i];
+    }
+    return red;
+}
+
+void CsvFajl::upisi(const std::string &putanja, const std::string &zaglavlje, const std::vector<std::vector<std::string>> &zapisi)
+{
+    std::string privremeni = putanja + ".tmp";
+    std::ofstream fajl(privremeni);
+    if (!fajl)
+    {
+        throw std::runtime_error("Greška pri upisu fajla: " + putanja);
+    }
+
+    fajl << zaglavlje << '\n';
+    for (std::size_t i = 0; i < zapisi.size(); i++)
+    {
+        fajl << spoji(zapisi[i]) << '\n';
+    }
+
+    fajl.close();
+    if (!fajl)
+    {
+        throw std::runtime_error("Greška pri upisu fajla: " + putanja);
+    }
+
+    std::error_code greska;
+    std::filesystem::rename(privremeni, putanja, greska);
+    if (greska)
+    {
+        throw std::runtime_error("Greška pri upisu fajla: " + putanja);
+    }
 }

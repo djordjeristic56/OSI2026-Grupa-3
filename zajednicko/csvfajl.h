@@ -5,6 +5,8 @@
 class CsvFajl
 {
 public:
-    static std::vector<std::string> podijeli(const std::string &red, std::size_t najvise = 0); // dijeli red na polja po ; (0 je bez ogranicenja)
+    static std::vector<std::string> podijeli(const std::string &red, std::size_t najvise = 0);                       // dijeli red na polja po ; (0 je bez ogranicenja)
     static std::vector<std::vector<std::string>> procitaj(const std::string &putanja, const std::string &zaglavlje); // svi zapisi, bez zaglavlja
+    static std::string spoji(const std::vector<std::string> &polja);                                                 // spaja polja u jedan red
+    static void upisi(const std::string &putanja, const std::string &zaglavlje, const std::vector<std::vector<std::string>> &zapisi); // mijenja cijeli fajl
 };
