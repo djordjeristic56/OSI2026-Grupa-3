@@ -38,3 +38,5 @@ void provjeriJednako(const std::string& naziv, const T& dobijeno, const U& oceki
 void testoviCezarovaSifra();
 void testoviNovac();
 void testoviFinansijeServis();
+void testoviDatum();
+void testoviVrijeme();

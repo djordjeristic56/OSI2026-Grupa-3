@@ -43,6 +43,8 @@ int main()
     pokreni("CezarovaSifra", testoviCezarovaSifra);
     pokreni("Novac", testoviNovac);
     pokreni("FinansijeServis", testoviFinansijeServis);
+    pokreni("Datum", testoviDatum);
+    pokreni("Vrijeme", testoviVrijeme);
 
     std::cout << "Proslo: " << proslo << ", palo: " << palo << std::endl;
     return palo == 0 ? 0 : 1;
