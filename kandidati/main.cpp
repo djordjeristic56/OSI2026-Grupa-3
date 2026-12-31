@@ -1,7 +1,9 @@
+#include "../zajednicko/konzola.h"
 #include <iostream>
 
 int main()
 {
-    std::cout << "Auto skola - Program za kandidate" << std::endl;
+    Konzola::pripremi();
+    std::cout << "Auto škola - Program za kandidate" << std::endl;
     return 0;
 }
