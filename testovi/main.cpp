@@ -41,6 +41,8 @@ static void pokreni(const std::string& grupa, void (*testovi)())
 int main()
 {
     pokreni("CezarovaSifra", testoviCezarovaSifra);
+    pokreni("Novac", testoviNovac);
+    pokreni("FinansijeServis", testoviFinansijeServis);
 
     std::cout << "Proslo: " << proslo << ", palo: " << palo << std::endl;
     return palo == 0 ? 0 : 1;

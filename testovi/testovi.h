@@ -36,3 +36,5 @@ void provjeriJednako(const std::string& naziv, const T& dobijeno, const U& oceki
 
 // Funkcije s testovima, po jedna za svaku klasu.
 void testoviCezarovaSifra();
+void testoviNovac();
+void testoviFinansijeServis();
