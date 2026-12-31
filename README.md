@@ -17,6 +17,10 @@ Informacioni sistem za auto školu. Sastoji se od dva konzolna programa koji rad
 | `podaci` | fajlovi sa podacima (Git ne prati sadržaj) |
 | `dokumenti` | projektna dokumentacija |
 
+## Format podataka
+
+Podaci su u CSV fajlovima u folderu `podaci`. Polja, redoslijed i primjeri su u dokumentu [Format fajlova](dokumenti/format-fajlova.md).
+
 ## Kompajliranje
 
 Potreban je `g++` sa podrškom za C++17. Komande se pokreću iz glavnog foldera repozitorija.
