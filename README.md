@@ -47,3 +47,14 @@ Programi se takođe pokreću iz glavnog foldera:
 .\program_zaposleni.exe
 .\program_kandidati.exe
 ```
+
+## Testovi
+
+Testovi su u folderu `testovi`. Kompajliraju se i pokreću iz glavnog foldera:
+
+```
+g++ -std=c++17 -Wall -Wextra testovi/*.cpp zajednicko/*.cpp -o program_testovi.exe
+.\program_testovi.exe
+```
+
+Program ispiše svaki test i na kraju koliko ih je prošlo, a koliko palo. Primjer kako se dodaje novi test je na početku fajla [testovi/testovi.h](testovi/testovi.h).
