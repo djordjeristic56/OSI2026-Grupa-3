@@ -4,6 +4,6 @@
 int main()
 {
     Konzola::pripremi();
-    std::cout << "Auto skola - Program za zaposlene" << std::endl;
+    std::cout << "Auto škola - Program za zaposlene" << std::endl;
     return 0;
 }

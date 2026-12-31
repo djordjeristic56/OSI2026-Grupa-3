@@ -93,12 +93,12 @@ bool Konzola::unesiBroj(const std::string &poruka, int najmanje, int najvise, in
         std::string uneseni = Konzola::ucitajRed(poruka);
         if (uneseni.empty())
         {
-            std::cout << "Niste nista unijeli!" << std::endl;
+            std::cout << "Niste ništa unijeli!" << std::endl;
             continue;
         }
         if (uneseni.length() > 9)
         {
-            std::cout << "Broj je previse dug!" << std::endl;
+            std::cout << "Broj je previše dug!" << std::endl;
             continue;
         }
         if (!brProvjera(uneseni))
@@ -128,7 +128,7 @@ bool Konzola::unesiTekst(const std::string &poruka, std::string &tekst)
         std::string uneseni = Konzola::ucitajRed(poruka);
         if (uneseni.find_first_not_of(' ') == std::string::npos)
         {
-            std::cout << "Niste nista unijeli!" << std::endl;
+            std::cout << "Niste ništa unijeli!" << std::endl;
             continue;
         }
         if (uneseni == "0")
@@ -137,7 +137,7 @@ bool Konzola::unesiTekst(const std::string &poruka, std::string &tekst)
         }
         if (uneseni.find(';') != std::string::npos)
         {
-            std::cout << "Tekst ne smije sadrzati znak ;" << std::endl;
+            std::cout << "Tekst ne smije sadržati znak ;" << std::endl;
             continue;
         }
         tekst = uneseni;

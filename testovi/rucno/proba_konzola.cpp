@@ -1,5 +1,5 @@
 // Rucna proba nasih slova u pravoj Windows konzoli.
-#include "../zajednicko/konzola.h"
+#include "../../zajednicko/konzola.h"
 #include <iostream>
 
 int main()
