@@ -1,0 +1,43 @@
+id;oblast;tekst;odgovor1;odgovor2;odgovor3;odgovor4;tacanOdgovor;bodovi;aktivno
+1;Saobraćajni znakovi;Policajac ti daje znak koji se ne slaže sa semaforom. Po čemu postupaš?;Po semaforu;Po znaku policajca;Po opštim pravilima saobraćaja;;2;2;1
+2;Saobraćajni znakovi;Kako u pravilu izgledaju znakovi opasnosti?;Bijela podloga s crvenim ivicama trougla;Žuta podloga s crvenim ivicama trougla;Plava podloga s bijelim simbolima;;1;2;1
+3;Saobraćajni znakovi;Čemu služe znakovi opasnosti?;Daju korisna obavještenja o putu;Upozoravaju na opasnost na nekom mjestu i kažu kakva je;Izriču zabrane i obaveze;;2;1;1
+4;Saobraćajni znakovi;Koje boje su znakovi za vođenje saobraćaja na autoputu?;Plavi s bijelim natpisima;Zeleni s bijelim natpisima;;;2;1;1
+5;Saobraćajni znakovi;Šta učesnicima u saobraćaju saopštavaju znakovi izričitih naredbi?;Korisna obavještenja o putu;Zabrane, ograničenja i obaveze;;;2;1;1
+6;Saobraćajni znakovi;Koje se boje svjetala koriste na semaforima?;Samo crvena;Samo žuta i zelena;Crvena, žuta i zelena;;3;1;1
+7;Saobraćajni znakovi;Koje je osnovne boje znak obaveze?;Bijele;Crvene;Plave;;3;1;1
+8;Saobraćajni znakovi;Gdje se u pravilu postavljaju saobraćajni znakovi?;S desne strane, uz kolovoz, u smjeru vožnje;S lijeve strane, uz kolovoz, u smjeru vožnje;S desne strane, suprotno od smjera vožnje;;1;2;1
+9;Pravila saobraćaja;Na raskrsnici bez posebnih znakova sretneš drugo vozilo. Kojem vozilu moraš ustupiti prolaz?;Onom koje ti prilazi slijeva;Onom koje ti prilazi zdesna;Onom koje vozi sporije od tebe;;2;2;1
+10;Pravila saobraćaja;Ko treba da ima prvenstvo kada se uređuje saobraćaj u kružnom toku?;Vozila koja tek ulaze u krug;Vozila koja su već u krugu;;;2;2;1
+11;Pravila saobraćaja;Kojom najvećom brzinom smiješ voziti kroz naselje ako znak ne kaže drugačije?;40 km/h;50 km/h;60 km/h;80 km/h;2;1;1
+12;Pravila saobraćaja;Vozilo ispred tebe stalo je da propusti pješake na obilježenom prelazu. Smiješ li ga preteći?;Smijem, ako u mom smjeru postoje dvije trake;Ne smijem;Smijem, ako mi pješaci daju prolaz;;2;5;1
+13;Pravila saobraćaja;S koje strane se vozilo u pravilu pretiče i obilazi?;S desne;S bilo koje;S lijeve;;3;1;1
+14;Pravila saobraćaja;Može li se zaustavna traka (za prinudno zaustavljanje) koristiti za preticanje?;Ne;Da;;;1;2;1
+15;Pravila saobraćaja;Na kojoj udaljenosti od ivice poprečnog kolovoza, kod raskrsnice, još ne smiješ parkirati?;Manjoj od 2 m;Manjoj od 3 m;Manjoj od 5 m;;3;2;1
+16;Pravila saobraćaja;Prilaziš pješačkom prelazu bez semafora i policajca, a pješak stupa na njega. Šta radiš?;Samo vozim opreznije;Samo prilagođavam brzinu;Stajem i propuštam pješaka;;3;4;1
+17;Pravila saobraćaja;Kako se zove prolazak pored vozila koje ti istim kolovozom ide u susret?;Mimoilaženje;Preticanje;;;1;1;0
+18;Prva pomoć;Ko prvi pruža pomoć na mjestu nesreće?;Samo pozvano medicinsko osoblje;Onaj ko se tu zatekne;Samo stručne službe;;2;1;1
+19;Prva pomoć;Šta se radi kod trijaže?;Odmah se liječe sve povrede;Povrijeđeni se razvrstavaju po težini povreda i hitnosti prevoza;Određuje se kojim putem se prilazi povrijeđenima;;2;2;1
+20;Prva pomoć;Na koji broj zoveš hitnu pomoć?;122;123;124;;3;1;1
+21;Prva pomoć;U kojem odnosu se kod oživljavanja smjenjuju pritisci na grudni koš i upuhivanja?;15 pritisaka i 2 upuhivanja;5 pritisaka i 5 upuhivanja;30 pritisaka i 2 upuhivanja;;3;4;1
+22;Prva pomoć;Kome pomaže Hajmlihov hvat?;Osobi koja se guši stranim tijelom;Utopljeniku;Osobi otrovanoj ugljen-monoksidom;;1;1;1
+23;Prva pomoć;U kojem položaju se prevozi osoba bez svijesti?;Polusjedećem;Bočnom;Na leđima;;2;2;1
+24;Prva pomoć;Kako se pravilno zaustavlja krvarenje?;Podvezivanjem ruke ili noge;Autotransfuzijom;Direktnim pritiskom na ranu;;3;1;1
+25;Prva pomoć;Čime pokrivaš otvorenu ranu?;Jodom ili sličnim sredstvom;Sterilnom gazom;Dezinfekcionim sredstvom, pa gazom;;2;1;1
+26;Prva pomoć;Šta znači skraćenica AED?;Automatski eksterni dozimetar;Automatski ekstremni defibrilator;Automatski eksterni defibrilator;;3;1;0
+27;Vozilo i oprema;Koja svjetla moraju biti upaljena na motornom vozilu dok voziš po danu?;Duga;Kratka ili dnevna;Svjetla za maglu;;2;1;1
+28;Vozilo i oprema;Koje boje je svjetlo za vožnju unazad?;Bijele;Crvene ili žute;;;1;1;1
+29;Vozilo i oprema;Koje boje su zadnja svjetla za maglu?;Bijele ili žute;Crvene;Narandžaste;;2;1;1
+30;Vozilo i oprema;Koje boje su prednja svjetla za maglu?;Crvene;Bijele ili žute;;;2;1;1
+31;Vozilo i oprema;Smiju li se zimi na točkove staviti lanci za snijeg?;Da;Ne;Samo ako je snijeg dublji od 5 cm;;1;2;1
+32;Vozilo i oprema;Koliko najmanje duboki moraju biti kanali na gumama putničkog vozila?;1 mm;1,6 mm;2 mm;;2;2;1
+33;Vozilo i oprema;Moraju li gume na istoj osovini biti istog proizvođača i tipa?;Da;Ne;;;1;1;1
+34;Vozilo i oprema;Koliko često na redovni tehnički pregled ide vozilo staro četiri ili više godina?;Svakih 6 mjeseci;Svakih 9 mjeseci;Svakih 12 mjeseci;Svakih 18 mjeseci;3;2;1
+35;Vozač i nezgode;Koliko alkohola u krvi smije imati vozač s manje od tri godine iskustva?;Do 0,3 g/kg;Nimalo (0,0 g/kg);Do 0,5 g/kg;;2;2;1
+36;Vozač i nezgode;Koliko alkohola u krvi smije imati kandidat dok uči voziti u saobraćaju?;Do 0,5 g/kg;Do 0,3 g/kg;Nimalo (0,0 g/kg);;3;2;1
+37;Vozač i nezgode;Vozač je toliko umoran ili bolestan da ne može bezbjedno voziti. Smije li upravljati vozilom?;Smije, ako neko sjedi pored njega;Ne smije;;;2;1;1
+38;Vozač i nezgode;Naišao si na nezgodu u kojoj ima povrijeđenih. Šta si dužan?;Čekati hitnu pomoć i ništa ne raditi;Pomoći povrijeđenima;;;2;1;1
+39;Vozač i nezgode;Vozilo ti se pokvarilo van naselja. Kako postavljaš trokut?;Uspravno, najmanje 50 m iza vozila;Uspravno, najmanje 150 m iza vozila;Položeno, najmanje 100 m iza vozila;;1;2;1
+40;Vozač i nezgode;Šta vozač mora imati da bi upravljao motornim vozilom?;Samo dokaz da je vozilo ispravno;Važeću dozvolu odgovarajuće kategorije;;;2;1;1
+41;Vozač i nezgode;S koliko godina se stiče pravo na kategorije A, B i BE?;16;17;18;;3;1;1
+42;Vozač i nezgode;Koliko brzo najviše smije voziti autoputem vozač s B kategorijom u prve dvije godine?;70 km/h;100 km/h;120 km/h;130 km/h;3;2;1

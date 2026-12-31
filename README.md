@@ -15,11 +15,24 @@ Informacioni sistem za auto školu. Sastoji se od dva konzolna programa koji rad
 | `testovi` | testovi |
 | `uputstva` | korisnička uputstva |
 | `podaci` | fajlovi sa podacima (Git ne prati sadržaj) |
+| `probni_podaci` | izmišljeni podaci za isprobavanje programa |
 | `dokumenti` | projektna dokumentacija |
 
 ## Format podataka
 
 Podaci su u CSV fajlovima u folderu `podaci`. Polja, redoslijed i primjeri su u dokumentu [Format fajlova](dokumenti/format-fajlova.md).
+
+## Probni podaci
+
+Git ne prati sadržaj foldera `podaci`, pa je u početku prazan. Izmišljeni zaposleni, kandidati, vozila i pitanja su u folderu [`probni_podaci`](probni_podaci/README.md). Kopiraju se iz glavnog foldera repozitorija:
+
+```
+copy probni_podaci\*.csv podaci
+```
+
+Na Linuxu: `cp probni_podaci/*.csv podaci/`
+
+Ako u folderu `podaci` već ima `.csv` fajlova, prvo ih obrisati, da se stari i novi podaci ne pomiješaju. Kopiranje poništava sve što je u programu uneseno.
 
 ## Kompajliranje
 
