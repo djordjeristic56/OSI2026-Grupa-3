@@ -107,3 +107,16 @@ void CsvFajl::upisi(const std::string &putanja, const std::string &zaglavlje, co
         throw std::runtime_error("Greška pri upisu fajla: " + putanja);
     }
 }
+
+void CsvFajl::napraviAkoNePostoji(const std::string &putanja, const std::string &zaglavlje)
+{
+    if (!std::filesystem::exists(putanja))
+    {
+        upisi(putanja, zaglavlje, {});
+    }
+}
+
+bool CsvFajl::dozvoljenTekst(const std::string &tekst)
+{
+    return (tekst.find_first_of(";\n\r") == std::string::npos);
+}
