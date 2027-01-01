@@ -81,6 +81,15 @@ std::string CsvFajl::spoji(const std::vector<std::string> &polja)
 
 void CsvFajl::upisi(const std::string &putanja, const std::string &zaglavlje, const std::vector<std::vector<std::string>> &zapisi)
 {
+    std::vector<std::string> kolone = podijeli(zaglavlje);
+    for (const std::vector<std::string> &polja : zapisi)
+    {
+        if (!ispravanZapis(polja, kolone))
+        {
+            throw std::runtime_error("Greška pri upisu fajla: " + putanja);
+        }
+    }
+
     std::string privremeni = putanja + ".tmp";
     std::ofstream fajl(privremeni);
     if (!fajl)
@@ -94,9 +103,11 @@ void CsvFajl::upisi(const std::string &putanja, const std::string &zaglavlje, co
         fajl << spoji(zapisi[i]) << '\n';
     }
 
+    std::error_code greskaBrisanja; // brisanje ne smije baciti svoju gresku umjesto nase
     fajl.close();
     if (!fajl)
     {
+        std::filesystem::remove(privremeni, greskaBrisanja);
         throw std::runtime_error("Greška pri upisu fajla: " + putanja);
     }
 
@@ -104,6 +115,7 @@ void CsvFajl::upisi(const std::string &putanja, const std::string &zaglavlje, co
     std::filesystem::rename(privremeni, putanja, greska);
     if (greska)
     {
+        std::filesystem::remove(privremeni, greskaBrisanja);
         throw std::runtime_error("Greška pri upisu fajla: " + putanja);
     }
 }
@@ -119,4 +131,30 @@ void CsvFajl::napraviAkoNePostoji(const std::string &putanja, const std::string 
 bool CsvFajl::dozvoljenTekst(const std::string &tekst)
 {
     return (tekst.find_first_of(";\n\r") == std::string::npos);
+}
+
+bool CsvFajl::ispravanZapis(const std::vector<std::string> &polja, const std::vector<std::string> &kolone)
+{
+    if (polja.size() != kolone.size())
+    {
+        return false;
+    }
+    for (std::size_t i = 0; i < polja.size(); i++)
+    {
+        if (kolone[i] == "lozinka")
+        {
+            if (polja[i].find_first_of("\n\r") != std::string::npos)
+            {
+                return false;
+            }
+        }
+        else
+        {
+            if (!dozvoljenTekst(polja[i]))
+            {
+                return false;
+            }
+        }
+    }
+    return true;
 }

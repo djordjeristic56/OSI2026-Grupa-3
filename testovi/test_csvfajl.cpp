@@ -39,6 +39,20 @@ static std::string greskaCitanja(const std::string &putanja, const std::string &
     return "";
 }
 
+// Vrati poruku greske pri upisu, ili prazan tekst ako greske nema
+static std::string greskaUpisa(const std::string &putanja, const std::string &zaglavlje, const std::vector<std::vector<std::string>> &zapisi)
+{
+    try
+    {
+        CsvFajl::upisi(putanja, zaglavlje, zapisi);
+    }
+    catch (const std::runtime_error &greska)
+    {
+        return greska.what();
+    }
+    return "";
+}
+
 static void testoviRedova()
 {
     std::vector<std::string> polja = CsvFajl::podijeli("1;Audi;A4");
@@ -87,16 +101,7 @@ static void testoviUpisaICitanja(const std::string &folder)
 
     // Upis u folder koji ne postoji ne uspije, a poruka sadrzi naziv fajla
     std::string losa = folder + "/nema/vozila.csv";
-    std::string poruka;
-    try
-    {
-        CsvFajl::upisi(losa, ZAGLAVLJE, vozila);
-    }
-    catch (const std::runtime_error &greska)
-    {
-        poruka = greska.what();
-    }
-    provjeriJednako("upisi: greska s nazivom fajla", poruka, "Greška pri upisu fajla: " + losa);
+    provjeriJednako("upisi: greska s nazivom fajla", greskaUpisa(losa, ZAGLAVLJE, vozila), "Greška pri upisu fajla: " + losa);
 }
 
 static void testoviNepostojecegFajla(const std::string &folder)
@@ -131,6 +136,38 @@ static void testoviOstecenogFajla(const std::string &folder)
     provjeriJednako("ostecen: previse polja", greskaCitanja(putanja, ZAGLAVLJE), poruka);
 }
 
+// Neispravan zapis se odbija prije upisa, pa stari fajl ostaje isti
+static void testoviNeispravnihZapisa(const std::string &folder)
+{
+    std::string putanja = folder + "/provjera.csv";
+    std::string poruka = "Greška pri upisu fajla: " + putanja;
+    CsvFajl::upisi(putanja, ZAGLAVLJE, {{"1", "Audi", "A4"}});
+    std::string stari = sadrzajFajla(putanja);
+
+    provjeriJednako("upisi: odbija ; u polju", greskaUpisa(putanja, ZAGLAVLJE, {{"1", "Audi;", "A4"}}), poruka);
+    provjeriJednako("upisi: odbija novi red u polju", greskaUpisa(putanja, ZAGLAVLJE, {{"1", "Audi\n", "A4"}}), poruka);
+    provjeriJednako("upisi: odbija premalo polja", greskaUpisa(putanja, ZAGLAVLJE, {{"1", "Audi"}}), poruka);
+    provjeriJednako("upisi: odbija previse polja", greskaUpisa(putanja, ZAGLAVLJE, {{"1", "Audi", "A4", "B"}}), poruka);
+    provjeriJednako("upisi: odbija i kad je neispravan samo zadnji zapis",
+                    greskaUpisa(putanja, ZAGLAVLJE, {{"1", "Opel", "Corsa"}, {"2", "Audi"}}), poruka);
+    provjeriJednako("upisi: poslije odbijanja stari fajl je isti", sadrzajFajla(putanja), stari);
+
+    std::string nalozi = folder + "/nalozi_provjera.csv";
+    provjeriJednako("upisi: odbija novi red u lozinci",
+                    greskaUpisa(nalozi, ZAGLAVLJE_LOZINKA, {{"1", "ana", "x\ny"}}), "Greška pri upisu fajla: " + nalozi);
+}
+
+// Folder koji nije prazan ne moze se zamijeniti fajlom, pa zamjena sigurno ne uspije
+static void testoviNeuspjeleZamjene(const std::string &folder)
+{
+    std::string putanja = folder + "/zauzeto.csv";
+    std::filesystem::create_directories(putanja + "/podfolder");
+
+    provjeriJednako("upisi: greska kad zamjena ne uspije",
+                    greskaUpisa(putanja, ZAGLAVLJE, {{"1", "Audi", "A4"}}), "Greška pri upisu fajla: " + putanja);
+    provjeri("upisi: .tmp ne ostaje kad zamjena ne uspije", !std::filesystem::exists(putanja + ".tmp"));
+}
+
 void testoviCsvFajl()
 {
     testoviRedova();
@@ -144,6 +181,8 @@ void testoviCsvFajl()
     testoviUpisaICitanja(folder);
     testoviNepostojecegFajla(folder);
     testoviOstecenogFajla(folder);
+    testoviNeispravnihZapisa(folder);
+    testoviNeuspjeleZamjene(folder);
 
     std::filesystem::remove_all(privremeni);
 }
