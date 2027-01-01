@@ -28,13 +28,13 @@ Potreban je `g++` sa podrškom za C++17. Komande se pokreću iz glavnog foldera 
 Program za zaposlene:
 
 ```
-g++ -std=c++17 -Wall -Wextra zajednicko/*.cpp zaposleni/main.cpp -o program_zaposleni.exe
+g++ -std=c++17 -Wall -Wextra zajednicko/*.cpp zaposleni/*.cpp -o program_zaposleni.exe
 ```
 
 Program za kandidate:
 
 ```
-g++ -std=c++17 -Wall -Wextra zajednicko/*.cpp kandidati/main.cpp -o program_kandidati.exe
+g++ -std=c++17 -Wall -Wextra zajednicko/*.cpp kandidati/*.cpp -o program_kandidati.exe
 ```
 
 Kod se mora kompajlirati bez upozorenja.
