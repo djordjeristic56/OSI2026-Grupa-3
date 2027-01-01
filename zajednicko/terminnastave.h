@@ -1,5 +1,7 @@
 #pragma once
 #include <string>
+#include "datum.h"
+#include "vrijeme.h"
 
 // Jedan red u termini_nastave.csv. Apstraktna, pravi se TerminTeorije ili TerminPrvePomoci
 class TerminNastave
@@ -7,12 +9,12 @@ class TerminNastave
 private:
     int id;
     int grupaId;
-    std::string datum;
-    std::string vrijemePocetka;
-    int brojCasova;             // jedan cas traje 60 minuta
+    Datum datum;
+    Vrijeme vrijemePocetka;
+    int brojCasova;         // jedan cas traje 60 minuta
 
 protected:
-    TerminNastave(int id, int grupaId, const std::string &datum, const std::string &vrijemePocetka,
+    TerminNastave(int id, int grupaId, const Datum &datum, const Vrijeme &vrijemePocetka,
                   int brojCasova);
 
 public:
@@ -20,21 +22,21 @@ public:
 
     int getId() const { return id; }
     int getGrupaId() const { return grupaId; }
-    const std::string &getDatum() const { return datum; }
-    const std::string &getVrijemePocetka() const { return vrijemePocetka; }
+    const Datum &getDatum() const { return datum; }
+    const Vrijeme &getVrijemePocetka() const { return vrijemePocetka; }
     int getBrojCasova() const { return brojCasova; }
 
     virtual std::string getVrsta() const = 0; // kolona vrsta: Teorija ili PrvaPomoc
 
-    void setDatum(const std::string &datum);
-    void setVrijemePocetka(const std::string &vrijemePocetka);
+    void setDatum(const Datum &datum);
+    void setVrijemePocetka(const Vrijeme &vrijemePocetka);
     void setBrojCasova(int brojCasova);
 };
 
 class TerminTeorije : public TerminNastave
 {
 public:
-    TerminTeorije(int id, int grupaId, const std::string &datum, const std::string &vrijemePocetka,
+    TerminTeorije(int id, int grupaId, const Datum &datum, const Vrijeme &vrijemePocetka,
                   int brojCasova);
 
     std::string getVrsta() const override { return "Teorija"; }
@@ -46,8 +48,8 @@ private:
     int instruktorId; // instruktor prve pomoci
 
 public:
-    TerminPrvePomoci(int id, int grupaId, const std::string &datum,
-                     const std::string &vrijemePocetka, int brojCasova, int instruktorId);
+    TerminPrvePomoci(int id, int grupaId, const Datum &datum,
+                     const Vrijeme &vrijemePocetka, int brojCasova, int instruktorId);
 
     int getInstruktorId() const { return instruktorId; }
 

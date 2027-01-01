@@ -1,7 +1,7 @@
 #include "casvoznje.h"
 
 CasVoznje::CasVoznje(int id, int kandidatId, int instruktorId, int voziloId,
-                     const std::string &datum, const std::string &vrijemePocetka,
+                     const Datum &datum, const Vrijeme &vrijemePocetka,
                      StatusCasa status, const std::string &razlog, const std::string &biljeska)
     : id(id), kandidatId(kandidatId), instruktorId(instruktorId), voziloId(voziloId), datum(datum),
       vrijemePocetka(vrijemePocetka), status(status), razlog(razlog), biljeska(biljeska)
