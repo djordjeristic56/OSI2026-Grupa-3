@@ -1,5 +1,6 @@
 #include "konzola.h"
 #include "datum.h"
+#include "novac.h"
 #include <iostream>
 #include <stdexcept>
 
@@ -163,6 +164,29 @@ bool Konzola::unesiDatum(const std::string &poruka, Datum &datum)
         if (!Datum::izTeksta(uneseni, datum))
         {
             std::cout << "Datum nije ispravan! Unesite ga u obliku DD.MM.GGGG., npr. 05.01.2027." << std::endl;
+            continue;
+        }
+        return true;
+    }
+}
+
+bool Konzola::unesiIznos(const std::string &poruka, Novac &iznos)
+{
+    while (true)
+    {
+        std::string uneseni = Konzola::ucitajRed(poruka);
+        if (uneseni.empty())
+        {
+            std::cout << "Niste ništa unijeli!" << std::endl;
+            continue;
+        }
+        if (uneseni == "0")
+        {
+            return false;
+        }
+        if (!Novac::izTeksta(uneseni, iznos))
+        {
+            std::cout << "Iznos nije ispravan! Unesite ga u KM, npr. 250 ili 250,50." << std::endl;
             continue;
         }
         return true;
