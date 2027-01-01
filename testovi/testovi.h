@@ -40,3 +40,5 @@ void testoviNovac();
 void testoviFinansijeServis();
 void testoviDatum();
 void testoviVrijeme();
+void testoviCsvFajl();
+void testoviTxtFajl();

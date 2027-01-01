@@ -45,6 +45,8 @@ int main()
     pokreni("FinansijeServis", testoviFinansijeServis);
     pokreni("Datum", testoviDatum);
     pokreni("Vrijeme", testoviVrijeme);
+    pokreni("CsvFajl", testoviCsvFajl);
+    pokreni("TxtFajl", testoviTxtFajl);
 
     std::cout << "Proslo: " << proslo << ", palo: " << palo << std::endl;
     return palo == 0 ? 0 : 1;
