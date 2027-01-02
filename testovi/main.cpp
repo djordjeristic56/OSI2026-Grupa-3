@@ -48,6 +48,7 @@ int main()
     pokreni("Vrijeme", testoviVrijeme);
     pokreni("CsvFajl", testoviCsvFajl);
     pokreni("TxtFajl", testoviTxtFajl);
+    pokreni("Zakljucavanje", testoviZakljucavanje);
     pokreni("Modeli", testoviModeli);
 
     std::cout << "Proslo: " << proslo << ", palo: " << palo << std::endl;

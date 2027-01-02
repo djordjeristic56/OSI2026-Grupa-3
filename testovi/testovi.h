@@ -43,4 +43,5 @@ void testoviDatum();
 void testoviVrijeme();
 void testoviCsvFajl();
 void testoviTxtFajl();
+void testoviZakljucavanje();
 void testoviModeli();
