@@ -1,4 +1,5 @@
 #include "voznjaservis.h"
+#include <algorithm>
 
 static const int NEDJELJA = 7;
 static const int TRAJANJE_CASA = 60; // minuta
@@ -14,6 +15,17 @@ static bool zauzima(const CasVoznje &cas, const Datum &datum, const Vrijeme &poc
     if (cas.getStatus() != StatusCasa::NaCekanju && cas.getStatus() != StatusCasa::Potvrdjen)
         return false;
     return Vrijeme::preklapajuSe(cas.getDatum(), cas.getVrijemePocetka(), 1, datum, pocetak, 1);
+}
+
+static bool uGrupi(int kandidatId, int grupaId, const std::vector<Grupa> &grupe)
+{
+    for (const Grupa &grupa : grupe)
+    {
+        const std::vector<int> &kandidati = grupa.getKandidati();
+        if (grupa.getId() == grupaId)
+            return std::find(kandidati.begin(), kandidati.end(), kandidatId) != kandidati.end();
+    }
+    return false;
 }
 
 VoznjaServis::VoznjaServis(const std::vector<CasVoznje> &casovi) : casovi(casovi)
@@ -68,6 +80,35 @@ bool VoznjaServis::voziloSlobodno(int voziloId, const Datum &datum, const Vrijem
     for (const CasVoznje &cas : casovi)
     {
         if (cas.getVoziloId() == voziloId && zauzima(cas, datum, pocetak))
+            return false;
+    }
+    return true;
+}
+
+bool VoznjaServis::imaNastavu(int kandidatId, const Datum &datum, const Vrijeme &pocetak,
+                              const std::vector<Grupa> &grupe,
+                              const std::vector<std::shared_ptr<TerminNastave>> &termini)
+{
+    for (const std::shared_ptr<TerminNastave> &termin : termini)
+    {
+        if (uGrupi(kandidatId, termin->getGrupaId(), grupe)
+            && Vrijeme::preklapajuSe(termin->getDatum(), termin->getVrijemePocetka(), termin->getBrojCasova(),
+                                     datum, pocetak, 1))
+            return true;
+    }
+    return false;
+}
+
+bool VoznjaServis::voziloIspravno(const Vozilo &vozilo, Kategorija kategorija, const Datum &datum,
+                                  const std::vector<ServisVozila> &servisi)
+{
+    if (vozilo.getKategorija() != kategorija || vozilo.getIstekRegistracije() < datum)
+        return false;
+
+    // Dok je vozilo na servisu, datum zavrsetka nije upisan
+    for (const ServisVozila &servis : servisi)
+    {
+        if (servis.getVoziloId() == vozilo.getId() && !servis.getDatumZavrsetka().has_value())
             return false;
     }
     return true;

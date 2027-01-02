@@ -75,8 +75,48 @@ static void testoviZauzetost()
     provjeri("bez casova su svi slobodni", VoznjaServis({}).kandidatSlobodan(1, datum, deset));
 }
 
+static void testoviNastava()
+{
+    Datum datum(12, 1, 2027);
+    std::vector<Grupa> grupe = {Grupa(1, "Jutarnja", Kategorija::B, {1, 2}),
+                                Grupa(2, "Vecernja", Kategorija::B, {3})};
+    std::vector<std::shared_ptr<TerminNastave>> termini;
+    termini.push_back(std::make_shared<TerminTeorije>(1, 1, datum, Vrijeme(10, 0), 2)); // od 10 do 12
+    termini.push_back(std::make_shared<TerminPrvePomoci>(2, 2, datum, Vrijeme(15, 0), 1, 4));
+
+    provjeri("teorija, prvi sat", VoznjaServis::imaNastavu(1, datum, Vrijeme(10, 0), grupe, termini));
+    provjeri("teorija, drugi sat", VoznjaServis::imaNastavu(2, datum, Vrijeme(11, 0), grupe, termini));
+    provjeri("prva pomoc", VoznjaServis::imaNastavu(3, datum, Vrijeme(15, 0), grupe, termini));
+    provjeri("prije teorije", !VoznjaServis::imaNastavu(1, datum, Vrijeme(9, 0), grupe, termini));
+    provjeri("poslije teorije", !VoznjaServis::imaNastavu(1, datum, Vrijeme(12, 0), grupe, termini));
+    provjeri("nastava druge grupe", !VoznjaServis::imaNastavu(3, datum, Vrijeme(10, 0), grupe, termini));
+    provjeri("kandidat bez grupe", !VoznjaServis::imaNastavu(9, datum, Vrijeme(10, 0), grupe, termini));
+}
+
+static void testoviVozilo()
+{
+    Datum datum(12, 1, 2027);
+    Vozilo vozilo(1, "Skoda", "Fabia", "A00-A-000", Kategorija::B, datum); // registracija istice 12.01.
+
+    provjeri("ispravno vozilo, zadnji dan registracije",
+             VoznjaServis::voziloIspravno(vozilo, Kategorija::B, datum, {}));
+    provjeri("registracija je istekla",
+             !VoznjaServis::voziloIspravno(vozilo, Kategorija::B, Datum(13, 1, 2027), {}));
+    provjeri("pogresna kategorija", !VoznjaServis::voziloIspravno(vozilo, Kategorija::C, datum, {}));
+
+    ServisVozila traje(1, 1, Datum(10, 1, 2027), std::nullopt, "Kocnice");
+    ServisVozila zavrsen(2, 1, Datum(4, 1, 2027), Datum(5, 1, 2027), "Ulje");
+    ServisVozila drugoVozilo(3, 2, Datum(10, 1, 2027), std::nullopt, "Gume");
+    provjeri("vozilo je na servisu", !VoznjaServis::voziloIspravno(vozilo, Kategorija::B, datum, {zavrsen, traje}));
+    provjeri("servis je zavrsen", VoznjaServis::voziloIspravno(vozilo, Kategorija::B, datum, {zavrsen}));
+    provjeri("drugo vozilo je na servisu",
+             VoznjaServis::voziloIspravno(vozilo, Kategorija::B, datum, {drugoVozilo}));
+}
+
 void testoviVoznjaServis()
 {
     testoviTermin();
     testoviZauzetost();
+    testoviNastava();
+    testoviVozilo();
 }
