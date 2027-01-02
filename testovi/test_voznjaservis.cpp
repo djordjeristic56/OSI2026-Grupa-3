@@ -40,7 +40,43 @@ static void testoviTermin()
     Vrijeme::vratiStvarno();
 }
 
+// Cas 12.01.2027. u 10:00: kandidat 1, instruktor 2, vozilo 3
+static VoznjaServis saCasom(StatusCasa status)
+{
+    CasVoznje cas(1, 1, 2, 3, Datum(12, 1, 2027), Vrijeme(10, 0), status, "", "");
+    return VoznjaServis({cas});
+}
+
+static void testoviZauzetost()
+{
+    Datum datum(12, 1, 2027);
+    Vrijeme deset(10, 0);
+
+    VoznjaServis potvrdjen = saCasom(StatusCasa::Potvrdjen);
+    provjeri("kandidat vec ima cas", !potvrdjen.kandidatSlobodan(1, datum, deset));
+    provjeri("instruktor vec ima cas", !potvrdjen.instruktorSlobodan(2, datum, deset));
+    provjeri("vozilo je zauzeto", !potvrdjen.voziloSlobodno(3, datum, deset));
+
+    provjeri("drugi kandidat je slobodan", potvrdjen.kandidatSlobodan(2, datum, deset));
+    provjeri("drugi instruktor je slobodan", potvrdjen.instruktorSlobodan(1, datum, deset));
+    provjeri("drugo vozilo je slobodno", potvrdjen.voziloSlobodno(1, datum, deset));
+
+    provjeri("sat ranije je slobodno", potvrdjen.instruktorSlobodan(2, datum, Vrijeme(9, 0)));
+    provjeri("sat kasnije je slobodno", potvrdjen.instruktorSlobodan(2, datum, Vrijeme(11, 0)));
+    provjeri("drugi dan je slobodno", potvrdjen.instruktorSlobodan(2, Datum(13, 1, 2027), deset));
+
+    provjeri("zahtjev na cekanju zauzima termin",
+             !saCasom(StatusCasa::NaCekanju).instruktorSlobodan(2, datum, deset));
+    provjeri("odbijen ne zauzima termin", saCasom(StatusCasa::Odbijen).instruktorSlobodan(2, datum, deset));
+    provjeri("povucen ne zauzima termin", saCasom(StatusCasa::Povucen).instruktorSlobodan(2, datum, deset));
+    provjeri("istekao ne zauzima termin", saCasom(StatusCasa::Istekao).instruktorSlobodan(2, datum, deset));
+    provjeri("otkazan ne zauzima termin", saCasom(StatusCasa::Otkazan).instruktorSlobodan(2, datum, deset));
+
+    provjeri("bez casova su svi slobodni", VoznjaServis({}).kandidatSlobodan(1, datum, deset));
+}
+
 void testoviVoznjaServis()
 {
     testoviTermin();
+    testoviZauzetost();
 }
