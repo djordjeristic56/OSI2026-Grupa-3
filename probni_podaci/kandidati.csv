@@ -1,0 +1,11 @@
+id;ime;prezime;jmbg;datumRodjenja;telefon;adresa;kategorija;instruktorId;datumUpisa;status;preostaliDodatniCasovi;datumSpreman;spremanInstruktorId;korisnickoIme;aktivan;pocetnaLozinka;lozinka
+1;Milica;Popović;1203008995012;12.03.2008.;000/000-001;Probna ulica 1, Testgrad;B;5;28.12.2026.;NaObuci;0;;;milica.popovic;1;1;sured456
+2;Milica;Popović;2507001995028;25.07.2001.;000/000-002;Probna ulica 2, Testgrad;A;6;21.12.2026.;NaObuci;0;;;milica.popovic2;1;0;sured456
+3;Stefan;Vasić;0811005990032;08.11.2005.;000/000-003;Probna ulica 3, Testgrad;B;7;02.11.2026.;NaObuci;0;;;stefan.vasic;1;0;sured456
+4;Nikola;Stojanović;3001004990046;30.01.2004.;000/000-004;Probna ulica 4, Testgrad;B;9;09.11.2026.;NaObuci;0;;;nikola.stojanovic;1;0;sured456
+5;Tijana;Mitrović;1706998995056;17.06.1998.;000/000-005;Probna ulica 5, Testgrad;C;9;16.11.2026.;NaObuci;0;;;tijana.mitrovic;1;0;sured456
+6;Vladimir;Čolić;0402990990061;04.02.1990.;000/000-006;Probna ulica 6, Testgrad;D;8;05.10.2026.;PolozenTeorijski;0;;;vladimir.colic;1;0;sured456
+7;Teodora;Ristić;1909006995074;19.09.2006.;000/000-007;Probna ulica 7, Testgrad;B;5;01.09.2026.;PolozenTeorijski;0;29.12.2026.;5;teodora.ristic;1;0;sured456
+8;Katarina;Obradović;2305003995082;23.05.2003.;000/000-008;Probna ulica 8, Testgrad;B;6;17.08.2026.;CekaDodatneCasove;0;;;katarina.obradovic;1;0;sured456
+9;Aleksandar;Matić;1112996990092;11.12.1996.;000/000-009;Probna ulica 9, Testgrad;C;8;03.08.2026.;DodatnaObuka;2;;;aleksandar.matic;1;0;sured456
+10;Jovana;Šarić;0604002995101;06.04.2002.;000/000-010;Probna ulica 10, Testgrad;B;10;01.06.2026.;ZavrsenaObuka;0;14.09.2026.;10;jovana.saric;1;0;sured456

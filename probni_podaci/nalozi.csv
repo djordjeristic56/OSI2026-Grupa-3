@@ -1,0 +1,13 @@
+id;uloga;ime;prezime;korisnickoIme;kategorije;voziloId;aktivan;pocetnaLozinka;lozinka
+1;Administrator;Vesna;Kovačević;admin;;;1;1;dgplq456
+2;Administrator;Zoran;Stevanović;zoran.stevanovic;;;0;0;sured456
+3;Referent;Snežana;Pavlović;snezana.pavlovic;;;1;0;sured456
+4;Referent;Petar;Nikolić;petar.nikolic;;;1;1;sured456
+5;Instruktor;Mirko;Savić;mirko.savic;B;2;1;0;sured456
+6;Instruktor;Sanja;Tomić;sanja.tomic;A,B;1;1;0;sured456
+7;Instruktor;Goran;Živanović;goran.zivanovic;B;4;1;0;sured456
+8;Instruktor;Dušan;Simić;dusan.simic;C,D;6;1;0;sured456
+9;Instruktor;Jelena;Marković;jelena.markovic;B,C;5;1;1;sured456
+10;Instruktor;Nenad;Kostić;nenad.kostic;B;3;0;0;sured456
+11;InstruktorPrvePomoci;Ana;Lazić;ana.lazic;;;1;0;sured456
+12;InstruktorPrvePomoci;Miloš;Ćirić;milos.ciric;;;1;0;sured456
