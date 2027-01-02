@@ -1,8 +1,9 @@
 #include "meniadministratora.h"
+#include "formabazapitanja.h"
 #include "../zajednicko/formanijenapravljena.h"
 
-MeniAdministratora::MeniAdministratora()
-    : Meni("Glavni meni administratora", "Odjava")
+MeniAdministratora::MeniAdministratora(PitanjeServis &pitanjeServis)
+    : Meni("Glavni meni administratora", "Odjava"), pitanjeServis(pitanjeServis)
 {
     dodajStavku("Upravljanje nalozima zaposlenih");
     dodajStavku("Upravljanje vozilima");
@@ -23,7 +24,7 @@ void MeniAdministratora::izvrsi(int izbor)
         FormaNijeNapravljena().prikazi();
         break;
     case 3:
-        FormaNijeNapravljena().prikazi();
+        FormaBazaPitanja(pitanjeServis).prikazi();
         break;
     case 4:
         FormaNijeNapravljena().prikazi();
