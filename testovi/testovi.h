@@ -44,3 +44,4 @@ void testoviVrijeme();
 void testoviCsvFajl();
 void testoviTxtFajl();
 void testoviModeli();
+void testoviVoznjaServis();
