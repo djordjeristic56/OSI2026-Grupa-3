@@ -9,9 +9,8 @@ class PitanjeServis
 private:
     std::vector<Pitanje> pitanja;
 
-    int novaOznaka() const;             // za jedan veca od najvece
-    int pozicija(int id) const;         // mjesto u vektoru, ili -1 ako oznaka ne postoji
-    int pozicijaAktivnog(int id) const; // kao pozicija, ali baca std::invalid_argument ako pitanje ne postoji ili nije aktivno
+    int novaOznaka() const;     // za jedan veca od najvece
+    int pozicija(int id) const; // mjesto u vektoru, baca std::invalid_argument ako oznaka ne postoji
 
 public:
     explicit PitanjeServis(const std::vector<Pitanje> &pitanja);
@@ -32,6 +31,7 @@ public:
               const std::vector<std::string> &odgovori, int tacanOdgovor, int bodovi);
 
     // Staro pitanje deaktivira, a izmijenjeno cuva kao novo, da istorija testova ostane ista.
+    // Moze se izmijeniti i deaktivirano pitanje, a novo je uvijek aktivno.
     // Vraca oznaku novog pitanja. Ako nesto nije ispravno, baca std::invalid_argument i nista ne mijenja
     int izmijeni(int id, const std::string &oblast, const std::string &tekst,
                  const std::vector<std::string> &odgovori, int tacanOdgovor, int bodovi);

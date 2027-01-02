@@ -27,17 +27,7 @@ int PitanjeServis::pozicija(int id) const
         if (pitanja[i].getId() == id)
             return static_cast<int>(i);
     }
-    return -1;
-}
-
-int PitanjeServis::pozicijaAktivnog(int id) const
-{
-    int mjesto = pozicija(id);
-    if (mjesto == -1)
-        throw std::invalid_argument("Pitanje s tom oznakom ne postoji.");
-    if (!pitanja[mjesto].getAktivno())
-        throw std::invalid_argument("Pitanje je već deaktivirano.");
-    return mjesto;
+    throw std::invalid_argument("Pitanje s tom oznakom ne postoji.");
 }
 
 std::string PitanjeServis::provjeri(const std::string &oblast, const std::string &tekst,
@@ -91,15 +81,17 @@ std::vector<Pitanje> PitanjeServis::pitanjaOblasti(const std::string &oblast) co
 
 bool PitanjeServis::postoji(int id) const
 {
-    return pozicija(id) != -1;
+    for (const Pitanje &pitanje : pitanja)
+    {
+        if (pitanje.getId() == id)
+            return true;
+    }
+    return false;
 }
 
 Pitanje PitanjeServis::nadji(int id) const
 {
-    int mjesto = pozicija(id);
-    if (mjesto == -1)
-        throw std::invalid_argument("Pitanje s tom oznakom ne postoji.");
-    return pitanja[mjesto];
+    return pitanja[pozicija(id)];
 }
 
 int PitanjeServis::dodaj(const std::string &oblast, const std::string &tekst,
@@ -117,13 +109,16 @@ int PitanjeServis::dodaj(const std::string &oblast, const std::string &tekst,
 int PitanjeServis::izmijeni(int id, const std::string &oblast, const std::string &tekst,
                             const std::vector<std::string> &odgovori, int tacanOdgovor, int bodovi)
 {
-    int staro = pozicijaAktivnog(id);
-    int noviId = dodaj(oblast, tekst, odgovori, tacanOdgovor, bodovi); // ako baci gresku, staro ostaje aktivno
+    int staro = pozicija(id);
+    int noviId = dodaj(oblast, tekst, odgovori, tacanOdgovor, bodovi); // ako baci gresku, staro se ne mijenja
     pitanja[staro].setAktivno(false);
     return noviId;
 }
 
 void PitanjeServis::deaktiviraj(int id)
 {
-    pitanja[pozicijaAktivnog(id)].setAktivno(false);
+    Pitanje &pitanje = pitanja[pozicija(id)];
+    if (!pitanje.getAktivno())
+        throw std::invalid_argument("Pitanje je već deaktivirano.");
+    pitanje.setAktivno(false);
 }

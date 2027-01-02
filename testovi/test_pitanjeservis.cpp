@@ -123,9 +123,13 @@ static void testoviIzmjene()
     servis = napravi();
     provjeriJednako("neispravna izmjena se odbija", greskaIzmjene(servis, 2, 6), "Broj bodova mora biti od 1 do 5.");
     provjeri("neispravna izmjena: staro ostaje aktivno", servis.nadji(2).getAktivno());
-    provjeriJednako("izmjena deaktiviranog se odbija", greskaIzmjene(servis, 7, 1), "Pitanje je već deaktivirano.");
     provjeriJednako("izmjena nepostojeceg se odbija", greskaIzmjene(servis, 3, 1), "Pitanje s tom oznakom ne postoji.");
     provjeriJednako("odbijene izmjene nista ne dodaju", servis.getPitanja().size(), 3u);
+
+    id = servis.izmijeni(7, "Znakovi", "Opet?", DA_NE, 1, 2);
+    provjeriJednako("izmjena deaktiviranog: nova oznaka", id, 8);
+    provjeri("izmjena deaktiviranog: novo je aktivno", servis.nadji(id).getAktivno());
+    provjeri("izmjena deaktiviranog: staro ostaje deaktivirano", !servis.nadji(7).getAktivno());
 }
 
 static void testoviDeaktivacije()

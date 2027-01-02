@@ -27,9 +27,10 @@ private:
     bool deaktivacijaPitanja();
 
     bool izaberiOblast(bool mozeNova, std::string &oblast);
-    bool izaberiAktivnoPitanje(int &id); // ponavlja unos dok oznaka ne postoji ili pitanje nije aktivno
-    bool unesiPodatke(Unos &unos);       // tekst, odgovori, tacan odgovor i bodovi
+    bool izaberiPitanje(int &id);  // ponavlja unos dok se ne unese oznaka koja postoji, pa ispise pitanje
+    bool unesiPodatke(Unos &unos); // tekst, odgovori, tacan odgovor i bodovi
     static bool potvrdi(const std::string &poruka);
+    static std::string status(const Pitanje &pitanje);
     static void ispisiPitanje(const Pitanje &pitanje);
 
 public:

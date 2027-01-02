@@ -69,8 +69,7 @@ bool FormaBazaPitanja::pregledPitanja()
     std::cout << oblast << std::endl;
     for (const Pitanje &pitanje : servis.pitanjaOblasti(oblast))
     {
-        std::cout << pitanje.getId() << " | " << (pitanje.getAktivno() ? "aktivno" : "deaktivirano")
-                  << " | " << pitanje.getTekst() << std::endl;
+        std::cout << pitanje.getId() << " | " << status(pitanje) << " | " << pitanje.getTekst() << std::endl;
     }
     return true;
 }
@@ -78,7 +77,7 @@ bool FormaBazaPitanja::pregledPitanja()
 bool FormaBazaPitanja::izmjenaPitanja()
 {
     int id = 0;
-    if (!izaberiAktivnoPitanje(id))
+    if (!izaberiPitanje(id))
         return false;
 
     std::cout << "Unesite nove podatke." << std::endl;
@@ -87,7 +86,7 @@ bool FormaBazaPitanja::izmjenaPitanja()
         return false;
 
     int noviId = servis.izmijeni(id, unos.oblast, unos.tekst, unos.odgovori, unos.tacanOdgovor, unos.bodovi);
-    std::cout << "Izmjena je sačuvana kao pitanje " << noviId << ", a pitanje " << id
+    std::cout << "Izmjena je sačuvana kao pitanje " << noviId << ", koje je aktivno. Pitanje " << id
               << " je deaktivirano." << std::endl;
     return true;
 }
@@ -95,8 +94,13 @@ bool FormaBazaPitanja::izmjenaPitanja()
 bool FormaBazaPitanja::deaktivacijaPitanja()
 {
     int id = 0;
-    if (!izaberiAktivnoPitanje(id))
+    if (!izaberiPitanje(id))
         return false;
+    if (!servis.nadji(id).getAktivno())
+    {
+        std::cout << "Pitanje je već deaktivirano." << std::endl;
+        return true;
+    }
     if (!potvrdi("Da li sigurno želite deaktivirati ovo pitanje? (D/N):"))
         return false;
 
@@ -128,7 +132,7 @@ bool FormaBazaPitanja::izaberiOblast(bool mozeNova, std::string &oblast)
     return true;
 }
 
-bool FormaBazaPitanja::izaberiAktivnoPitanje(int &id)
+bool FormaBazaPitanja::izaberiPitanje(int &id)
 {
     while (true)
     {
@@ -141,13 +145,7 @@ bool FormaBazaPitanja::izaberiAktivnoPitanje(int &id)
             continue;
         }
 
-        Pitanje pitanje = servis.nadji(unesena);
-        if (!pitanje.getAktivno())
-        {
-            std::cout << "Pitanje je već deaktivirano." << std::endl;
-            continue;
-        }
-        ispisiPitanje(pitanje);
+        ispisiPitanje(servis.nadji(unesena));
         id = unesena;
         return true;
     }
@@ -199,11 +197,16 @@ bool FormaBazaPitanja::potvrdi(const std::string &poruka)
     }
 }
 
+std::string FormaBazaPitanja::status(const Pitanje &pitanje)
+{
+    return pitanje.getAktivno() ? "aktivno" : "deaktivirano";
+}
+
 void FormaBazaPitanja::ispisiPitanje(const Pitanje &pitanje)
 {
     std::cout << std::endl;
     std::cout << "Pitanje " << pitanje.getId() << ", " << pitanje.getOblast()
-              << ", bodovi: " << pitanje.getBodovi() << std::endl;
+              << ", bodovi: " << pitanje.getBodovi() << ", " << status(pitanje) << std::endl;
     std::cout << pitanje.getTekst() << std::endl;
 
     const std::vector<std::string> &odgovori = pitanje.getOdgovori();
