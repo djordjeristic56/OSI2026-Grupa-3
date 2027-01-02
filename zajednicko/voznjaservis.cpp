@@ -1,5 +1,6 @@
 #include "voznjaservis.h"
 #include <algorithm>
+#include <stdexcept>
 
 static const int NEDJELJA = 7;
 static const int TRAJANJE_CASA = 60; // minuta
@@ -7,6 +8,14 @@ static const int TRAJANJE_CASA = 60; // minuta
 static int uMinute(const Vrijeme &vrijeme)
 {
     return vrijeme.getSat() * 60 + vrijeme.getMinut();
+}
+
+static bool uBuducnosti(const Datum &datum, const Vrijeme &vrijeme)
+{
+    Datum danas;
+    Vrijeme sada;
+    Vrijeme::trenutno(danas, sada);
+    return datum > danas || (datum == danas && vrijeme > sada);
 }
 
 // Da li cas zauzima trazeni termin. Odbijeni, povuceni, istekli i otkazani casovi ga ne zauzimaju
@@ -32,6 +41,14 @@ VoznjaServis::VoznjaServis(const std::vector<CasVoznje> &casovi) : casovi(casovi
 {
 }
 
+int VoznjaServis::novaOznaka() const
+{
+    int najveca = 0;
+    for (const CasVoznje &cas : casovi)
+        najveca = std::max(najveca, cas.getId());
+    return najveca + 1;
+}
+
 std::string VoznjaServis::provjeriTermin(const Datum &datum, const Vrijeme &pocetak,
                                          const Konfiguracija &konfiguracija)
 {
@@ -46,10 +63,7 @@ std::string VoznjaServis::provjeriTermin(const Datum &datum, const Vrijeme &poce
     if (pocetak < pocetakRada || uMinute(pocetak) + TRAJANJE_CASA > uMinute(krajRada))
         return "Čas mora biti u radnom vremenu, od " + pocetakRada.uTekst() + " do " + krajRada.uTekst() + ".";
 
-    Datum danas;
-    Vrijeme sada;
-    Vrijeme::trenutno(danas, sada);
-    if (datum < danas || (datum == danas && pocetak <= sada))
+    if (!uBuducnosti(datum, pocetak))
         return "Termin mora biti u budućnosti.";
 
     return "";
@@ -112,4 +126,39 @@ bool VoznjaServis::voziloIspravno(const Vozilo &vozilo, Kategorija kategorija, c
             return false;
     }
     return true;
+}
+
+bool VoznjaServis::naplacujeSe(const Kandidat &kandidat, const Konfiguracija &konfiguracija) const
+{
+    int odrzani = 0;
+    int zakazani = 0;
+    for (const CasVoznje &cas : casovi)
+    {
+        if (cas.getKandidatId() != kandidat.getId())
+            continue;
+        if (cas.getStatus() == StatusCasa::Odrzan)
+            odrzani++;
+        else if (cas.getStatus() == StatusCasa::Potvrdjen)
+            zakazani++;
+        else if (cas.getStatus() == StatusCasa::NaCekanju
+                 && uBuducnosti(cas.getDatum(), cas.getVrijemePocetka())) // stari zahtjev je istekao
+            zakazani++;
+    }
+
+    int doMinimuma = std::max(0, konfiguracija.getBroj(Parametar::MIN_CASOVA_VOZNJE) - odrzani);
+    int bezNaplate = doMinimuma + kandidat.getPreostaliDodatniCasovi();
+    return zakazani >= bezNaplate;
+}
+
+int VoznjaServis::dodajZahtjev(int kandidatId, int instruktorId, int voziloId, const Datum &datum,
+                               const Vrijeme &pocetak)
+{
+    if (!kandidatSlobodan(kandidatId, datum, pocetak) || !instruktorSlobodan(instruktorId, datum, pocetak)
+        || !voziloSlobodno(voziloId, datum, pocetak))
+        throw std::invalid_argument("Termin je zauzet.");
+
+    int id = novaOznaka();
+    casovi.push_back(CasVoznje(id, kandidatId, instruktorId, voziloId, datum, pocetak,
+                               StatusCasa::NaCekanju, "", ""));
+    return id;
 }

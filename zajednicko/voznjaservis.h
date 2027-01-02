@@ -6,6 +6,7 @@
 #include "datum.h"
 #include "enumi.h"
 #include "grupa.h"
+#include "kandidat.h"
 #include "konfiguracija.h"
 #include "servisvozila.h"
 #include "terminnastave.h"
@@ -17,6 +18,8 @@ class VoznjaServis
 {
 private:
     std::vector<CasVoznje> casovi;
+
+    int novaOznaka() const; // za jedan veca od najvece
 
 public:
     explicit VoznjaServis(const std::vector<CasVoznje> &casovi);
@@ -42,4 +45,13 @@ public:
     // Da li se vozilo smije koristiti tog dana: odgovara kategoriji, registracija vazi i nije na servisu
     static bool voziloIspravno(const Vozilo &vozilo, Kategorija kategorija, const Datum &datum,
                                const std::vector<ServisVozila> &servisi);
+
+    // Da li bi se jos jedan cas naplatio kao dodatni. Ne naplacuju se casovi do minimuma iz konfiguracije
+    // ni preostali dodatni casovi, jer su vec zaduzeni u UC-17. Racunaju se i vec zakazani casovi
+    bool naplacujeSe(const Kandidat &kandidat, const Konfiguracija &konfiguracija) const;
+
+    // Dodaje zahtjev sa statusom NaCekanju i vraca njegovu oznaku.
+    // Ako je kandidat, instruktor ili vozilo zauzeto, baca std::invalid_argument i nista ne mijenja
+    int dodajZahtjev(int kandidatId, int instruktorId, int voziloId, const Datum &datum,
+                     const Vrijeme &pocetak);
 };
