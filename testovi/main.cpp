@@ -49,6 +49,7 @@ int main()
     pokreni("CsvFajl", testoviCsvFajl);
     pokreni("TxtFajl", testoviTxtFajl);
     pokreni("Modeli", testoviModeli);
+    pokreni("PitanjeServis", testoviPitanjeServis);
 
     std::cout << "Proslo: " << proslo << ", palo: " << palo << std::endl;
     return palo == 0 ? 0 : 1;
